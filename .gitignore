@@ -1,0 +1,27 @@
+# Raw data
+data/
+
+# Large intermediate outputs
+out_data/
+
+# Analysis results (regenerated from scripts)
+result/
+
+# Plots (regenerated from scripts)
+plot/
+
+# RStudio temporary files
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# macOS
+.DS_Store
+
+# Python
+.ipynb_checkpoints/
+__pycache__/
+
+
+
