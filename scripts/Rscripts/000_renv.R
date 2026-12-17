@@ -1,23 +1,14 @@
-# Once, when starting the project
+# 1. Once, when starting a new project
 # install.packages("renv")
 renv::init()
 
-# After installing packages and confirming your analysis works
-renv::snapshot()
 
-# Check whether the environment has changed
-renv::status()
-
-# When reconstructing the environment
-renv::restore()
-
-# looks for packages in your existing global R libraries 
-# and makes them available in the current project's library
+# 2. Populate the project library from existing R libraries
 renv::hydrate(
   packages = c(
     "R.utils",
-    "fs", 
-    "openxlsx2", 
+    "fs",
+    "openxlsx2",
     "tidyverse",
     "copykat",
     "doParallel",
@@ -26,6 +17,26 @@ renv::hydrate(
     "NMF",
     "Seurat",
     "UCell",
-    "HGNChelper"
-    )
+    "HGNChelper",
+    "harmony",
+    "presto"
+  )
 )
+
+
+# 3. After installing packages and confirming analyses work
+renv::settings$snapshot.type("all")
+renv::snapshot()
+
+
+# 4. Check consistency of the environment
+renv::status()
+
+
+# 5. When additional packages are needed
+# renv::install("package_name")
+# renv::snapshot()
+
+
+# 6. ONLY when reconstructing a previously saved environment
+# renv::restore()

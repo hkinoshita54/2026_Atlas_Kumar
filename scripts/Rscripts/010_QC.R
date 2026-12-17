@@ -16,7 +16,7 @@ library(Seurat)
 
 # helpers ----
 ws <- "/Users/hiroto/WORKSPACE"
-source(file.path(ws, "common_Rscripts/harmonize_symbols.R"))
+source("scripts/Rscripts/helpers/harmonize_symbols.R")
 
 # load data ----
 # dataset <- "GSE183904"
