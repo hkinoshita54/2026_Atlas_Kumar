@@ -45,14 +45,6 @@ ggsave("tissue.pdf", path = plot_path, width = 30, height = 30, units = "mm")
 
 
 # Check markers ----
-features <- c(
-  "MKI67", "TOP2A", "MUC5AC", "TFF1", "MUC6", "PGA4", "ATP4B", "CHGA", "TFF3", "CEACAM5","CEACAM6", "MSLN",
-  "JCHAIN", "CD79A", "CD3D", "CD3E", "DCN", "PDGFRA", "COL1A1", "TYROBP","S100A9", "C1QC", "PECAM1", "VWF", "PLVAP"
-  )
-purrr::walk(features, \(x) {
-  save_fp(x, seu = seu, path = fp_path, pt.size = 4)
-})
-
 # seu <- JoinLayers(seu)
 markers <- FindAllMarkers(seu, only.pos = TRUE, min.pct = 0.1, logfc.threshold = 0.25)
 markers %>%
@@ -61,6 +53,14 @@ markers %>%
   slice_head(n = 20) %>%
   ungroup() -> top20
 write_csv(top20, file = file.path(res_path, "top20_markers.csv"))
+
+features <- c(
+  "MKI67", "TOP2A", "MUC5AC", "TFF1", "MUC6", "PGA4", "ATP4B", "CHGA", "TFF3", "CEACAM5","CEACAM6", "MSLN",
+  "JCHAIN", "CD79A", "CD3D", "CD3E", "DCN", "PDGFRA", "COL1A1", "TYROBP","S100A9", "C1QC", "PECAM1", "VWF", "PLVAP"
+)
+purrr::walk(features, \(x) {
+  save_fp(x, seu = seu, path = fp_path, pt.size = 4)
+})
 
 # remove contamination ----
 seu <- subset(seu, subset = seurat_clusters %in% c(3,4,26,30), invert = TRUE) # remove obvious contamination

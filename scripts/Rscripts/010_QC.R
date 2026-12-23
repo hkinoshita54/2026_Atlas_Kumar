@@ -15,7 +15,6 @@ library(Matrix)
 library(Seurat)
 
 # helpers ----
-ws <- "/Users/hiroto/WORKSPACE"
 source("scripts/Rscripts/helpers/harmonize_symbols.R")
 
 # load data ----
